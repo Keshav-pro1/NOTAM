@@ -94,56 +94,7 @@ graph TD
 
 ---
 
-## Data & RAG Workflow
 
-The end-to-end processing pipeline from raw PDF upload to intelligent query answering is illustrated below:
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Pilot as Pilot / User
-    participant Frontend as React App
-    participant NodeAPI as Node Backend (Port 5000)
-    participant PyAPI as Python Service (Port 8000)
-    participant PyPDF as PyMuPDF / Parser
-    participant Groq as Groq AI (Llama 3.1 8B)
-    participant VectorDB as ChromaDB Vector Store
-
-    %% Upload Workflow
-    rect rgb(240, 248, 255)
-    note right of Pilot: Phase 1: PDF Document Ingestion & Processing
-    Pilot->>Frontend: Upload NOTAM PDF Bulletin
-    Frontend->>NodeAPI: POST /api/upload (Multipart PDF)
-    NodeAPI->>PyAPI: Forward POST /upload to Python Service
-    PyAPI-->>NodeAPI: Return Job ID & Status ('processing')
-    NodeAPI-->>Frontend: Job Created (Polling enabled)
-    
-    note over PyAPI, VectorDB: Async Background Ingestion
-    PyAPI->>PyPDF: Extract raw text & split into individual NOTAMs
-    PyAPI->>Groq: Batch decode aviation contractions
-    Groq-->>PyAPI: Return simplified NOTAM explanations
-    PyAPI->>PyAPI: Enrich documents & generate embeddings
-    PyAPI->>VectorDB: Upsert embedded vectors & metadata
-    
-    Frontend->>NodeAPI: GET /api/upload/status/:jobId
-    NodeAPI->>PyAPI: Proxy status check
-    PyAPI-->>Frontend: Job Status ('done')
-    end
-
-    %% RAG Query Workflow
-    rect rgb(255, 245, 238)
-    note right of Pilot: Phase 2: Natural Language RAG Query
-    Pilot->>Frontend: Ask: "Which taxiways are closed at Mumbai airport?"
-    Frontend->>NodeAPI: POST /api/chat/ask { question }
-    NodeAPI->>PyAPI: Forward POST /ask to Python RAG Engine
-    PyAPI->>VectorDB: Perform cosine similarity search (top_k = 5)
-    VectorDB-->>PyAPI: Return relevant NOTAM text chunks & metadata
-    PyAPI->>Groq: Prompt Llama 3.1 with question + retrieved NOTAM context
-    Groq-->>PyAPI: Grounded answer with source citations & NOTAM numbers
-    PyAPI-->>NodeAPI: JSON Response (Answer + Source References)
-    NodeAPI-->>Frontend: Display AI Response & Source Cards
-    end
-```
 
 ---
 
