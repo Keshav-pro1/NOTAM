@@ -80,16 +80,16 @@ graph TD
         RAGChain["Groq Llama 3.1 8B Instant RAG Chain"]
     end
 
-    UI <-->|REST API / Cookies| Server
-    Server <-->|Mongoose ODM| Mongo
-    Server <-->|Multipart File / HTTP Proxy| FastAPI
+    UI -->|REST API / Cookies| Server
+    Server -->|Mongoose ODM| Mongo
+    Server -->|Multipart File / HTTP Proxy| FastAPI
     FastAPI --> IngestEngine
     IngestEngine --> BatchDecoder
     BatchDecoder --> Embedder
     Embedder --> VectorDB
     FastAPI --> RAGChain
-    RAGChain <--> VectorDB
-    RAGChain <-->|Groq API| ExternalLLM["Groq Cloud (Llama 3.1 8B)"]
+    RAGChain --> VectorDB
+    RAGChain -->|Groq API| ExternalLLM["Groq Cloud (Llama 3.1 8B)"]
 ```
 
 ---
@@ -118,13 +118,12 @@ sequenceDiagram
     PyAPI-->>NodeAPI: Return Job ID & Status ('processing')
     NodeAPI-->>Frontend: Job Created (Polling enabled)
     
-    async PyAPI to VectorDB
-        PyAPI->>PyPDF: Extract raw text & split into individual NOTAMs
-        PyAPI->>Groq: Batch decode aviation contractions
-        Groq-->>PyAPI: Return simplified NOTAM explanations
-        PyAPI->>PyAPI: Enrich documents & generate embeddings (all-MiniLM-L6-v2)
-        PyAPI->>VectorDB: Upsert embedded vectors & metadata into ChromaDB
-    end
+    note over PyAPI, VectorDB: Async Background Ingestion
+    PyAPI->>PyPDF: Extract raw text & split into individual NOTAMs
+    PyAPI->>Groq: Batch decode aviation contractions
+    Groq-->>PyAPI: Return simplified NOTAM explanations
+    PyAPI->>PyAPI: Enrich documents & generate embeddings
+    PyAPI->>VectorDB: Upsert embedded vectors & metadata
     
     Frontend->>NodeAPI: GET /api/upload/status/:jobId
     NodeAPI->>PyAPI: Proxy status check
