@@ -114,8 +114,8 @@ export default function Settings() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Account Info Card Sidebar */}
         <div className="space-y-6">
-          <div className="p-6 rounded-3xl bg-gradient-to-b from-slate-900 to-aai-maroon text-white border border-slate-800 shadow-xl text-center space-y-4">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-aai-red to-aai-maroon mx-auto flex items-center justify-center font-bold text-2xl text-white shadow-lg border-2 border-white/20">
+          <div className="p-6 rounded-3xl bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 text-white border border-slate-800 shadow-xl text-center space-y-4">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-sky-600 to-blue-600 mx-auto flex items-center justify-center font-bold text-2xl text-white shadow-lg border-2 border-white/20">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
 
@@ -177,7 +177,7 @@ export default function Settings() {
           {/* Profile Details Form */}
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
             <h2 className="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-              <User className="w-5 h-5 text-aai-red" />
+              <User className="w-5 h-5 text-sky-500" />
               Personal Profile
             </h2>
 
@@ -189,7 +189,7 @@ export default function Settings() {
             )}
 
             {profileErr && (
-              <div className="p-3 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2 font-medium">
+              <div className="p-3 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs flex items-center gap-2 font-medium">
                 <AlertCircle className="w-4 h-4" />
                 <span>{profileErr}</span>
               </div>
@@ -204,7 +204,7 @@ export default function Settings() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-aai-red transition-all"
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-sky-500 transition-all"
                   required
                 />
               </div>
@@ -224,7 +224,7 @@ export default function Settings() {
               <button
                 type="submit"
                 disabled={profileLoading}
-                className="px-6 py-3 rounded-2xl bg-aai-red hover:bg-rose-600 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 disabled:opacity-50"
+                className="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{profileLoading ? 'Saving...' : 'Save Profile'}</span>
@@ -247,7 +247,7 @@ export default function Settings() {
             )}
 
             {pwdErr && (
-              <div className="p-3 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2 font-medium">
+              <div className="p-3 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs flex items-center gap-2 font-medium">
                 <AlertCircle className="w-4 h-4" />
                 <span>{pwdErr}</span>
               </div>
@@ -330,7 +330,7 @@ export default function Settings() {
                   type="checkbox"
                   checked={emailAlerts}
                   onChange={(e) => setEmailAlerts(e.target.checked)}
-                  className="w-5 h-5 accent-aai-red rounded cursor-pointer"
+                  className="w-5 h-5 accent-sky-600 rounded cursor-pointer"
                 />
               </div>
 
@@ -347,7 +347,7 @@ export default function Settings() {
                   type="checkbox"
                   checked={notamUrgentAlerts}
                   onChange={(e) => setNotamUrgentAlerts(e.target.checked)}
-                  className="w-5 h-5 accent-aai-red rounded cursor-pointer"
+                  className="w-5 h-5 accent-sky-600 rounded cursor-pointer"
                 />
               </div>
             </div>

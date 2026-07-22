@@ -11,9 +11,9 @@ import {
   ChevronRight,
   User,
   LogOut,
-  Plane,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import AaiLogo from './AaiLogo';
 
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
@@ -45,8 +45,8 @@ export default function Sidebar() {
       {/* Top Header & Logo */}
       <div className="flex items-center justify-between h-20 px-4 border-b border-slate-800/60">
         <div className="flex items-center gap-3 overflow-hidden">
-          <div className="flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 text-white font-bold text-lg shadow-lg shadow-sky-500/20 shrink-0">
-            <Plane className="w-6 h-6 text-white" />
+          <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-md shadow-sky-500/10 shrink-0 p-1.5 overflow-hidden">
+            <AaiLogo className="w-full h-full text-[#2563EB]" />
           </div>
           {!collapsed && (
             <div className="flex flex-col min-w-0">
@@ -130,7 +130,7 @@ export default function Sidebar() {
               collapsed ? 'justify-center px-0' : ''
             }`}
           >
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-aai-red to-aai-maroon text-white font-bold text-sm shrink-0 shadow-sm border border-rose-400/30">
+            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-sky-600 to-blue-600 text-white font-bold text-sm shrink-0 shadow-sm border border-sky-400/30">
               {user?.name ? user.name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
             </div>
             {!collapsed && (
@@ -160,7 +160,7 @@ export default function Sidebar() {
         >
           <button
             onClick={handleLogout}
-            className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 text-sm font-medium ${
+            className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 text-sm font-medium ${
               collapsed ? 'justify-center px-0' : ''
             }`}
           >
@@ -169,7 +169,7 @@ export default function Sidebar() {
           </button>
 
           {collapsed && hoveredNav === 'Logout' && (
-            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-rose-600 text-white font-semibold text-xs rounded-xl shadow-xl whitespace-nowrap z-50">
+            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-sky-600 text-white font-semibold text-xs rounded-xl shadow-xl whitespace-nowrap z-50">
               Logout
             </div>
           )}

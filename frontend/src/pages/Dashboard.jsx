@@ -84,8 +84,8 @@ export default function Dashboard() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-8">
       {/* Welcome Banner Card */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-aai-maroon via-aai-deepMaroon to-slate-900 text-white p-8 shadow-2xl border border-aai-red/20">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-aai-red/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-8 shadow-2xl border border-sky-500/20">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -124,7 +124,7 @@ export default function Dashboard() {
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               NOTAM Chunks
             </span>
-            <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-aai-red flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
               <FileText className="w-5 h-5" />
             </div>
           </div>
@@ -204,7 +204,7 @@ export default function Dashboard() {
         {/* Quick Actions Panel */}
         <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Activity className="w-5 h-5 text-aai-red" />
+            <Activity className="w-5 h-5 text-sky-500" />
             Quick Actions
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -214,7 +214,7 @@ export default function Dashboard() {
           <div className="space-y-3 pt-2">
             <button
               onClick={() => navigate('/chat')}
-              className="w-full p-4 rounded-2xl bg-gradient-to-r from-aai-red to-aai-maroon hover:from-rose-600 hover:to-aai-red text-white font-bold text-sm shadow-lg shadow-aai-red/20 transition-all flex items-center justify-between group"
+              className="w-full p-4 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-600/20 transition-all flex items-center justify-between group"
             >
               <div className="flex items-center gap-3">
                 <MessageSquare className="w-5 h-5" />

@@ -79,12 +79,12 @@ export default function ChatAssistant() {
       const data = res.data;
       setUploadSuccess(`Successfully ingested "${file.name}" into RAG engine!`);
 
-      // Add a system notification message to chat
+      // Add a system notification message to chat without any emoji
       setMessages((prev) => [
         ...prev,
         {
           sender: 'system',
-          text: `📄 NOTAM Document Ingested: "${file.name}". Chunks processed and ready for vector search.`,
+          text: `NOTAM Document Ingested: "${file.name}". Chunks processed and ready for vector search.`,
           timestamp: new Date(),
         },
       ]);
@@ -194,7 +194,7 @@ export default function ChatAssistant() {
         {/* Upload Dropzone Box */}
         <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <h3 className="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2">
-            <Upload className="w-4 h-4 text-aai-red" />
+            <Upload className="w-4 h-4 text-sky-600" />
             Ingest NOTAM PDF
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -205,13 +205,13 @@ export default function ChatAssistant() {
             {...getRootProps()}
             className={`border-2 border-dashed rounded-2xl p-5 text-center cursor-pointer transition-all ${
               isDragActive
-                ? 'border-aai-red bg-rose-500/10'
-                : 'border-slate-300 dark:border-slate-700 hover:border-aai-red dark:hover:border-aai-red bg-slate-50 dark:bg-slate-800/60'
+                ? 'border-sky-500 bg-sky-500/10'
+                : 'border-slate-300 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-400 bg-slate-50 dark:bg-slate-800/60'
             }`}
           >
             <input {...getInputProps()} />
             {uploading ? (
-              <div className="flex flex-col items-center gap-2 text-aai-red">
+              <div className="flex flex-col items-center gap-2 text-sky-600">
                 <Loader2 className="w-8 h-8 animate-spin" />
                 <span className="text-xs font-bold">Ingesting PDF...</span>
               </div>
@@ -234,7 +234,7 @@ export default function ChatAssistant() {
           )}
 
           {uploadError && (
-            <div className="p-3 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2 font-medium">
+            <div className="p-3 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs flex items-center gap-2 font-medium">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{uploadError}</span>
             </div>
@@ -253,7 +253,7 @@ export default function ChatAssistant() {
               <button
                 key={idx}
                 onClick={() => handleExampleClick(q)}
-                className="w-full text-left p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 hover:bg-aai-rose dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-aai-red text-xs font-medium transition-all border border-slate-200/80 dark:border-slate-700/80 leading-relaxed"
+                className="w-full text-left p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-sky-600 text-xs font-medium transition-all border border-slate-200/80 dark:border-slate-700/80 leading-relaxed"
               >
                 "{q}"
               </button>
@@ -267,7 +267,7 @@ export default function ChatAssistant() {
         {/* Chat Header */}
         <div className="h-16 px-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-aai-red to-aai-maroon flex items-center justify-center text-white shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-600 to-blue-600 flex items-center justify-center text-white shadow-md">
               <Bot className="w-5 h-5" />
             </div>
             <div>
@@ -282,7 +282,7 @@ export default function ChatAssistant() {
 
           <button
             onClick={handleClearHistory}
-            className="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-all flex items-center gap-1.5 text-xs font-medium"
+            className="p-2 rounded-xl text-slate-400 hover:text-sky-600 hover:bg-sky-500/10 transition-all flex items-center gap-1.5 text-xs font-medium"
             title="Clear Chat History"
           >
             <Trash2 className="w-4 h-4" />
@@ -294,7 +294,7 @@ export default function ChatAssistant() {
         <div className="flex-1 p-6 overflow-y-auto space-y-6">
           {messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center space-y-4 text-slate-400">
-              <div className="w-16 h-16 rounded-3xl bg-aai-rose dark:bg-slate-800 text-aai-red flex items-center justify-center shadow-inner">
+              <div className="w-16 h-16 rounded-3xl bg-sky-50 dark:bg-slate-800 text-sky-600 flex items-center justify-center shadow-inner">
                 <Sparkles className="w-8 h-8" />
               </div>
               <div>
@@ -321,7 +321,7 @@ export default function ChatAssistant() {
                       ? 'bg-sky-600 text-white'
                       : msg.sender === 'system'
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-gradient-to-br from-aai-red to-aai-maroon text-white'
+                      : 'bg-gradient-to-br from-sky-600 to-blue-600 text-white'
                   }`}
                 >
                   {msg.sender === 'user' ? (
@@ -356,7 +356,7 @@ export default function ChatAssistant() {
                               key={sIdx}
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-300 shadow-2xs"
                             >
-                              <FileText className="w-3 h-3 text-aai-red" />
+                              <FileText className="w-3 h-3 text-sky-500" />
                               <span>{src.filename || src.source || `NOTAM-Chunk-${sIdx + 1}`}</span>
                               {src.relevance && (
                                 <span className="text-[10px] text-sky-500 font-bold ml-1">
@@ -410,7 +410,7 @@ export default function ChatAssistant() {
 
           {loading && (
             <div className="flex items-center gap-3 text-slate-400 text-xs font-semibold py-2">
-              <div className="w-8 h-8 rounded-2xl bg-aai-red/10 text-aai-red flex items-center justify-center">
+              <div className="w-8 h-8 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
                 <Loader2 className="w-4 h-4 animate-spin" />
               </div>
               <span>Searching NOTAM vector database & drafting response...</span>
@@ -428,14 +428,14 @@ export default function ChatAssistant() {
               value={inputQuestion}
               onChange={(e) => setInputQuestion(e.target.value)}
               placeholder="Ask a question about flight advisories or NOTAMs..."
-              className="flex-1 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:border-aai-red focus:ring-2 focus:ring-aai-red/20 transition-all"
+              className="flex-1 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all"
               disabled={loading}
             />
 
             <button
               type="submit"
               disabled={loading || !inputQuestion.trim()}
-              className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-aai-red to-aai-maroon hover:from-rose-600 hover:to-aai-red text-white font-bold text-sm shadow-lg shadow-aai-red/25 transition-all flex items-center gap-2 disabled:opacity-50"
+              className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-600/25 transition-all flex items-center gap-2 disabled:opacity-50"
             >
               <span>Ask</span>
               <Send className="w-4 h-4" />

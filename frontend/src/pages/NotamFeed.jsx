@@ -163,7 +163,7 @@ export default function NotamFeed() {
 
           <button
             onClick={() => navigate('/chat')}
-            className="px-4 py-2.5 rounded-2xl bg-aai-red hover:bg-rose-600 text-white font-bold text-xs shadow-lg shadow-aai-red/30 transition-all flex items-center gap-2"
+            className="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow-lg shadow-sky-600/30 transition-all flex items-center gap-2"
           >
             <Upload className="w-4 h-4" />
             <span>Upload NOTAM PDF</span>
@@ -247,7 +247,7 @@ export default function NotamFeed() {
           </p>
           <button
             onClick={() => navigate('/chat')}
-            className="px-5 py-2.5 rounded-2xl bg-aai-red text-white font-bold text-xs shadow-md"
+            className="px-5 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow-md"
           >
             Upload PDF Document
           </button>
@@ -285,7 +285,7 @@ export default function NotamFeed() {
 
                 {/* Category & Description */}
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-aai-red dark:text-rose-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                     Category: {notam.category}
                   </span>
                   <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-1 leading-relaxed font-mono">

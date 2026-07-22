@@ -11,7 +11,7 @@ export default function ProtectedRoute() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen w-screen bg-slate-900 text-white flex-col gap-4">
-        <Loader2 className="w-12 h-12 text-aai-red animate-spin" />
+        <Loader2 className="w-12 h-12 text-sky-500 animate-spin" />
         <p className="text-sm font-semibold tracking-wider text-slate-300">
           Loading AAI NOTAM Portal...
         </p>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" fill="none">
+  <!-- Official AAI Blue Color: #2563EB / #1D4ED8 / #2B5FBE -->
+  <g fill="#2563EB">
+    <!-- Top Dot -->
+    <circle cx="130" cy="24" r="16" />
+
+    <!-- Left Pillar with Arch -->
+    <path d="M 124 44 L 24 154 H 50 A 25 32 0 0 1 104 154 H 124 V 44 Z" />
+
+    <!-- Right Pillar with Arch -->
+    <path d="M 136 44 V 154 H 156 A 25 32 0 0 1 210 154 H 236 L 136 44 Z" />
+
+    <!-- Flight Trail Swoosh Arrow -->
+    <path d="M 18 96 C 60 116 130 144 235 142 L 214 133 L 220 142 L 214 151 Z" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 18 96 C 60 116 130 144 235 142" stroke="#FFFFFF" stroke-width="1.5" fill="none" />
+  </g>
+  
+  <!-- Hindi Text -->
+  <text x="130" y="182" font-family="'Mukta', 'Hind', 'Arial', sans-serif" font-weight="700" font-size="15" fill="#2563EB" text-anchor="middle">
+    भारतीय विमानपतन प्राधिकरण
+  </text>
+  
+  <!-- English Text -->
+  <text x="130" y="204" font-family="'Inter', 'Montserrat', 'Arial', sans-serif" font-weight="800" font-size="14" fill="#2563EB" text-anchor="middle" letter-spacing="0.5">
+    AIRPORTS AUTHORITY OF INDIA
+  </text>
+</svg>

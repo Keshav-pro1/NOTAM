@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" fill="none">
+  <!-- Official AAI Blue / White for Dark Mode support -->
+  <g fill="currentColor">
+    <!-- Top Dot -->
+    <circle cx="130" cy="22" r="16" />
+
+    <!-- Left Pillar with Arch -->
+    <path d="M 124 44 L 24 154 H 50 A 25 32 0 0 1 104 154 H 124 V 44 Z" />
+
+    <!-- Right Pillar with Arch -->
+    <path d="M 136 44 V 154 H 156 A 25 32 0 0 1 210 154 H 236 L 136 44 Z" />
+
+    <!-- Flight Trail Swoosh Arrow -->
+    <path d="M 18 96 C 60 116 130 144 235 142 L 214 133 L 220 142 L 214 151 Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

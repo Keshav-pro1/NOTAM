@@ -6,11 +6,17 @@ module.exports = {
     extend: {
       colors: {
         aai: {
-          red: "#C8102E",
-          maroon: "#5C0F1E",
-          deepMaroon: "#8E1B2E",
-          rose: "#FBEEF0",
-          accent: "#E11D48",
+          blue: "#2563EB",
+          sky: "#0284C7",
+          navy: "#0F172A",
+          deepBlue: "#1E3A8A",
+          ice: "#F0F9FF",
+          accent: "#0EA5E9",
+          // Fallbacks mapped to blue tones
+          red: "#2563EB",
+          maroon: "#0F172A",
+          deepMaroon: "#1E3A8A",
+          rose: "#F0F9FF",
         },
       },
       fontFamily: {

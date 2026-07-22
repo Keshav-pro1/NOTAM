@@ -61,7 +61,7 @@ export default function Bookmarks() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Top Banner */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-aai-maroon to-slate-900 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-widest">
             <BookmarkIcon className="w-4 h-4" />
@@ -114,7 +114,7 @@ export default function Bookmarks() {
                   </h3>
                   <button
                     onClick={() => handleDelete(item._id)}
-                    className="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors shrink-0"
+                    className="p-2 rounded-xl text-slate-400 hover:text-sky-500 hover:bg-sky-500/10 transition-colors shrink-0"
                     title="Delete Bookmark"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -134,7 +134,7 @@ export default function Bookmarks() {
                         key={idx}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 font-mono"
                       >
-                        <FileText className="w-3 h-3 text-aai-red" />
+                        <FileText className="w-3 h-3 text-sky-500" />
                         <span>{src.filename || src.source || 'Source'}</span>
                       </span>
                     ))}

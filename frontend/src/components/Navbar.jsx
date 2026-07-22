@@ -76,8 +76,8 @@ export default function Navbar() {
         </div>
 
         {/* User Role Badge */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-aai-rose dark:bg-slate-800 text-aai-maroon dark:text-rose-300 border border-aai-red/20 dark:border-rose-900/40 text-xs font-semibold">
-          <ShieldCheck className="w-3.5 h-3.5 text-aai-red dark:text-rose-400" />
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 dark:bg-slate-800 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-900/40 text-xs font-semibold">
+          <ShieldCheck className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
           <span>{user?.role || 'Pilot'}</span>
         </div>
 
@@ -86,7 +86,7 @@ export default function Navbar() {
 
         {/* User Avatar */}
         <div className="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800">
-          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-aai-red to-aai-maroon text-white font-bold text-sm shadow-md">
+          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-sky-600 to-blue-600 text-white font-bold text-sm shadow-md">
             {user?.name ? user.name.charAt(0).toUpperCase() : <User className="w-5 h-5" />}
           </div>
         </div>
